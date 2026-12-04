@@ -12,11 +12,10 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5001;
 const __dirname = path.resolve();
+const frontendOrigin = process.env.FRONTEND_URL || 'https://mern-thinkboard-z8if.onrender.com';
 
 //middleware
-if (process.env.NODE_ENV === 'production') {
-  app.use(cors({ origin: 'http://localhost:5173' }));
-}
+app.use(cors({ origin: [frontendOrigin, 'http://localhost:5173'] }));
 
 app.use(express.json()); //this middleware is used to parse incoming JSON requests 
 app.use(rateLimiter); // Apply the rate limiter middleware to all routes
