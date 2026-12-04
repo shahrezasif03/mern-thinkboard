@@ -18,7 +18,7 @@ const frontendOrigin = process.env.FRONTEND_URL || 'https://mern-thinkboard-z8if
 app.use(cors({ origin: [frontendOrigin, 'http://localhost:5173'] }));
 
 app.use(express.json()); //this middleware is used to parse incoming JSON requests 
-app.use(rateLimiter); // Apply the rate limiter middleware to all routes
+app.use('/api', rateLimiter);
 
 app.use('/api/notes', notesRoutes);
 
