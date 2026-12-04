@@ -5,6 +5,7 @@ import api from '../libs/axios'
 import { toast } from 'react-hot-toast';
 import NoteCard from '../components/NoteCard'
 import NotesNotFound from '../components/NotesNotFound';
+import { Loader2Icon } from 'lucide-react';
 
 const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
@@ -35,6 +36,14 @@ const HomePage = () => {
     fetchNotes();
   },[]);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3" role="status">
+        <Loader2Icon className="size-10 animate-spin text-primary" />
+        <span className="text-primary">Loading notes...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -44,8 +53,6 @@ const HomePage = () => {
       {isRateLimited && <RateLimitedUI />}
 
       <div className="max-w-6xl mx-auto p-4 mt-6">
-        {loading && <div className="text-center text-primary py-10">Loading notes...</div>}
-
         {notes.length === 0 && !isRateLimited && <NotesNotFound />}
 
         {notes.length > 0 && !isRateLimited && (
